@@ -1,200 +1,406 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Farouk Khalfaoui — Web developer building luxury websites for restaurants, salons & boutiques. 24h delivery, WhatsApp orders.">
-  <meta name="theme-color" content="#0a0a0a">
-  <title>Farouk Khalfaoui — Web Developer</title>
+(() => {
+  'use strict';
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- ربط ملف CSS -->
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  /* ============================================================
+     CONFIG
+  ============================================================ */
+  const CONFIG = { whatsapp: "213551837779", qrSize: 150 };
 
-  <!-- Preloader -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-logo">Farouk K.</div>
-      <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
-      <div class="preloader-count" id="preloaderCount">00</div>
-    </div>
-  </div>
+  /* ============================================================
+     ICONS (Skills & Contact)
+  ============================================================ */
+  const ICONS = {
+    design: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="40" height="40" rx="4" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="20" cy="20" r="3" fill="#ff6b6b"/><circle cx="30" cy="20" r="3" fill="#4ecdc4"/><circle cx="40" cy="20" r="3" fill="#d4a574"/><path d="M 15 45 L 25 30 L 35 40 L 45 25" stroke="#d4a574" stroke-width="2" fill="none"/></svg>`,
+    mobile: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="5" width="24" height="50" rx="4" stroke="#d4a574" stroke-width="2" fill="none"/><line x1="26" y1="12" x2="34" y2="12" stroke="#d4a574" stroke-width="1.5"/><circle cx="30" cy="48" r="2" fill="#d4a574"/><rect x="22" y="18" width="16" height="24" fill="#d4a574" opacity="0.2"/></svg>`,
+    performance: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M 30 5 L 35 25 L 55 30 L 35 35 L 30 55 L 25 35 L 5 30 L 25 25 Z" fill="#d4a574"/><circle cx="30" cy="30" r="5" fill="#0a0a0a"/></svg>`,
+    rocket: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M 30 5 Q 40 20 40 35 L 30 45 L 20 35 Q 20 20 30 5 Z" fill="#d4a574"/><circle cx="30" cy="25" r="4" fill="#0a0a0a"/><path d="M 20 35 L 15 45 L 22 42 M 40 35 L 45 45 L 38 42" fill="#ff6b6b"/><path d="M 25 48 L 30 55 L 35 48" stroke="#4ecdc4" stroke-width="2" fill="none"/></svg>`,
+    whatsapp: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="22" stroke="#25D366" stroke-width="2" fill="none"/><path d="M 20 40 Q 18 45 22 44 L 28 42 Q 38 48 45 38 Q 48 30 42 22 Q 35 15 25 20 Q 18 25 20 35 Z" fill="#25D366"/></svg>`,
+    email: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="18" width="44" height="28" rx="3" stroke="#d4a574" stroke-width="2" fill="none"/><path d="M 8 20 L 30 35 L 52 20" stroke="#d4a574" stroke-width="2" fill="none"/></svg>`,
+    location: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M 30 5 Q 45 5 45 22 Q 45 35 30 55 Q 15 35 15 22 Q 15 5 30 5 Z" fill="#d4a574"/><circle cx="30" cy="22" r="6" fill="#0a0a0a"/></svg>`,
+    clock: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="22" stroke="#d4a574" stroke-width="2" fill="none"/><line x1="30" y1="30" x2="30" y2="15" stroke="#d4a574" stroke-width="2"/><line x1="30" y1="30" x2="40" y2="30" stroke="#d4a574" stroke-width="2"/><circle cx="30" cy="30" r="2" fill="#d4a574"/></svg>`
+  };
 
-  <!-- Custom Cursor -->
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  /* ============================================================
+     DATA: PROJECTS (Real Images)
+  ============================================================ */
+  const PROJECTS = [
+    { 
+      img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=800&auto=format&fit=crop", 
+      category: "LUXE E-COMMERCE", title: "LAMSA DZ", 
+      desc: "Luxury perfume boutique — 6 products, black & gold design, direct WhatsApp order, QR Code.", 
+      tech: ["HTML5","CSS3","JS","Mobile-First"], 
+      features: ["6 products","WhatsApp Order","QR Code","Luxury Design"], 
+      live: "https://khalfaouifarouuk-cmyk.github.io/lamsa-dz-/", 
+      code: "https://github.com/khalfaouifarouuk-cmyk/lamsa-dz-" 
+    },
+    { 
+      img: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=800&auto=format&fit=crop", 
+      category: "COFFEE SHOP", title: "Café Nour", 
+      desc: "Artisanal coffee shop — interactive menu with filters, ambiance gallery, customer testimonials.", 
+      tech: ["HTML5","CSS3","JS","Tabs"], 
+      features: ["Filtered Menu","Gallery","Reviews","Timeline"], 
+      live: "https://khalfaouifarouuk-cmyk.github.io/cafe-nour/", 
+      code: "https://github.com/khalfaouifarouuk-cmyk/cafe-nour" 
+    },
+    { 
+      img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop", 
+      category: "FAST FOOD", title: "Flame Burger", 
+      desc: "Flame-grilled burgers — black & orange design, menu by categories, animated promo bar, gallery.", 
+      tech: ["HTML5","CSS3","JS","Animations"], 
+      features: ["Menu tabs","Promo bar","Reviews","Gallery"], 
+      live: "https://khalfaouifarouuk-cmyk.github.io/flame-burger/", 
+      code: "https://github.com/khalfaouifarouuk-cmyk/flame-burger" 
+    },
+    { 
+      img: "https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop", 
+      category: "FEMININE E-COMMERCE", title: "Mariposa Parfums", 
+      desc: "Zara Dupes boutique — 26 perfumes, 3 categories (Women/Men/Unisex), crossed prices, badges, reviews.", 
+      tech: ["HTML5","CSS3","JS","Filters"], 
+      features: ["26 products","3 categories","Badges & Promos","Reviews"], 
+      live: "https://khalfaouifarouuk-cmyk.github.io/Mariposa-parfums/", 
+      code: "https://github.com/khalfaouifarouuk-cmyk/Mariposa-parfums" 
+    },
+    { 
+      img: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop", 
+      category: "MEN'S SALON", title: "Barber Shop", 
+      desc: "Men's hair salon — WhatsApp booking, services, haircut gallery, opening hours.", 
+      tech: ["HTML5","CSS3","JS","Booking"], 
+      features: ["Booking","Services","Gallery","Hours"], 
+      live: "https://khalfaouifarouuk-cmyk.github.io/barber-shop/", 
+      code: "https://github.com/khalfaouifarouuk-cmyk/barber-shop" 
+    },
+    { 
+      img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=800&auto=format&fit=crop", 
+      category: "WOMEN'S SALON", title: "Beauty Salon", 
+      desc: "Women's beauty salon — pink & gold design, bridal packages, booking, gallery.", 
+      tech: ["HTML5","CSS3","JS","Booking"], 
+      features: ["Bridal packages","Booking","Gallery","Feminine design"], 
+      live: "https://khalfaouifarouuk-cmyk.github.io/beauty-salon/", 
+      code: "https://github.com/khalfaouifarouuk-cmyk/beauty-salon" 
+    }
+  ];
 
-  <!-- Scroll Progress -->
-  <div class="scroll-progress" aria-hidden="true"></div>
+  const SKILLS = [
+    { icon: ICONS.design,      title: "UI/UX Design",  desc: "Modern and elegant interfaces that convert visitors into customers" },
+    { icon: ICONS.mobile,      title: "Mobile-First",  desc: "100% responsive on all screens — phone, tablet, desktop" },
+    { icon: ICONS.performance, title: "Performance",   desc: "Fast loading, optimized code, SEO-friendly structure" },
+    { icon: ICONS.rocket,      title: "24h Delivery",  desc: "Professional site ready in one day — no delays" }
+  ];
 
-  <!-- Navbar -->
-  <nav class="navbar" id="navbar" aria-label="Main navigation">
-    <div class="container nav-container">
-      <a href="#home" class="logo" aria-label="Farouk Khalfaoui — home">
-        <span class="logo-icon" aria-hidden="true">F</span>
-        <span class="logo-text">FAROUK <span>K.</span></span>
-      </a>
+  const CONTACTS = [
+    { icon: ICONS.whatsapp, label: "WhatsApp",     value: "0551 83 77 79" },
+    { icon: ICONS.email,    label: "Email",        value: "contact@farouk.dz" },
+    { icon: ICONS.location, label: "Location",     value: "Algeria — Remote Worldwide" },
+    { icon: ICONS.clock,    label: "Availability", value: "Mon–Sun: 9am–10pm" }
+  ];
 
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  const generateQR = url =>
+    `https://api.qrserver.com/v1/create-qr-code/?size=${CONFIG.qrSize}x${CONFIG.qrSize}&data=${encodeURIComponent(url)}`;
 
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">☰</button>
-    </div>
-  </nav>
+  /* ============================================================
+     PRELOADER
+  ============================================================ */
+  (function preloader() {
+    const el = $('#preloader'); const fill = $('#preloaderFill'); const count = $('#preloaderCount');
+    if (!el || !fill) return;
+    let progress = 0, done = false;
+    const tick = setInterval(() => {
+      if (done) return;
+      progress = Math.min(progress + Math.random() * 18, 92);
+      fill.style.width = progress + '%';
+      if (count) count.textContent = String(Math.floor(progress)).padStart(2, '0');
+    }, 120);
+    const finish = () => {
+      if (done) return;
+      done = true; clearInterval(tick);
+      fill.style.width = '100%';
+      if (count) count.textContent = '100';
+      setTimeout(() => { el.classList.add('done'); document.body.classList.add('ready'); }, 450);
+    };
+    window.addEventListener('load', finish);
+    setTimeout(finish, 2600);
+  })();
 
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <button class="close-menu" id="closeMenu" aria-label="Close menu">✕</button>
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
+  /* ============================================================
+     CUSTOM CURSOR
+  ============================================================ */
+  (function cursor() {
+    if (!isDesktop || prefersReduced) return;
+    const dot = $('#cursor'); const ring = $('#cursorRing');
+    if (!dot || !ring) return;
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let rx = mx, ry = my;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    document.addEventListener('mousedown', () => ring.classList.add('down'));
+    document.addEventListener('mouseup',   () => ring.classList.remove('down'));
+    document.addEventListener('mouseover', e => {
+      if (e.target.closest('a, button, input, textarea, select, .project-card, .skill-card, [data-magnetic]')) ring.classList.add('hover');
+    });
+    document.addEventListener('mouseout', e => {
+      if (e.target.closest('a, button, input, textarea, select, .project-card, .skill-card, [data-magnetic]')) ring.classList.remove('hover');
+    });
+    const loop = () => {
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      dot.style.transform  = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  })();
 
-  <main id="main">
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="orb orb-1" data-parallax="0.8" aria-hidden="true"></div>
-      <div class="orb orb-2" data-parallax="0.5" aria-hidden="true"></div>
-      <div class="orb orb-3" data-parallax="1.2" aria-hidden="true"></div>
+  /* ============================================================
+     MAGNETIC
+  ============================================================ */
+  function initMagnetic() {
+    if (!isDesktop || prefersReduced) return;
+    $$('[data-magnetic]').forEach(el => {
+      if (el.dataset.magneticBound) return;
+      el.dataset.magneticBound = '1';
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top  - r.height / 2;
+        el.style.transform = `translate(${x * 0.28}px, ${y * 0.28}px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
 
-      <div class="container hero-content">
-        <span class="hero-badge">WEB DEVELOPER</span>
+  /* ============================================================
+     PARALLAX ORBS
+  ============================================================ */
+  (function orbsParallax() {
+    if (!isDesktop || prefersReduced) return;
+    const orbs = $$('[data-parallax]');
+    if (!orbs.length) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    document.addEventListener('mousemove', e => {
+      tx = (e.clientX / window.innerWidth  - 0.5) * 60;
+      ty = (e.clientY / window.innerHeight - 0.5) * 60;
+    }, { passive: true });
+    const loop = () => {
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+      orbs.forEach(orb => {
+        const f = parseFloat(orb.dataset.parallax) || 1;
+        orb.style.transform = `translate3d(${cx * f}px, ${cy * f}px, 0)`;
+      });
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  })();
 
-        <h1 id="heroTitle">
-          <span class="hero-line"><span>I build sites</span></span>
-          <span class="hero-line"><span>that <em>sell</em></span></span>
-        </h1>
+  /* ============================================================
+     NAVBAR & SCROLL
+  ============================================================ */
+  (function navAndScroll() {
+    const nav  = $('#navbar'); const root = document.documentElement;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (nav) nav.classList.toggle('scrolled', y > 50);
+      const h = root.scrollHeight - window.innerHeight;
+      root.style.setProperty('--scroll', h > 0 ? (y / h).toFixed(4) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const sections = $$('section[id]'); const links = $$('.nav-links a');
+    if (!sections.length || !links.length) return;
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => obs.observe(s));
+  })();
 
-        <p class="hero-subtitle">
-          Professional websites for restaurants, salons &amp; boutiques — luxury design,
-          24h delivery, direct WhatsApp orders.
-        </p>
+  /* ============================================================
+     MOBILE MENU
+  ============================================================ */
+  (function mobileMenu() {
+    const burger = $('#hamburger'); const menu = $('#mobileMenu'); const close = $('#closeMenu');
+    if (!burger || !menu || !close) return;
+    const open = () => { menu.classList.add('active'); menu.setAttribute('aria-hidden', 'false'); burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; };
+    const shut = () => { menu.classList.remove('active'); menu.setAttribute('aria-hidden', 'true'); burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+    burger.addEventListener('click', open);
+    close.addEventListener('click', shut);
+    $$('a', menu).forEach(a => a.addEventListener('click', shut));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('active')) shut(); });
+  })();
 
-        <div class="hero-cta">
-          <a href="#projects" class="btn-primary" data-magnetic>View my work</a>
-          <a href="#contact" class="btn-outline" data-magnetic>Contact me</a>
-        </div>
+  /* ============================================================
+     RENDER PROJECTS
+  ============================================================ */
+  (function renderProjects() {
+    const grid = $('#projects-grid');
+    if (!grid) return;
 
-        <div class="hero-stats">
-          <div class="stat">
-            <div class="stat-num" data-counter="6" data-suffix="+">0+</div>
-            <div class="stat-label">Projects</div>
+    grid.innerHTML = PROJECTS.map((p, i) => `
+      <article class="project-card" data-reveal data-tilt style="transition-delay:${Math.min(i*70,420)}ms">
+        <div class="project-image">
+          <img src="${p.img}" alt="${p.title} - ${p.category}" class="project-img" loading="lazy">
+          <div class="project-overlay">
+            <a href="${p.live}" class="btn-view" target="_blank" rel="noopener">View Live</a>
           </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat">
-            <div class="stat-num" data-counter="24" data-suffix="h">0h</div>
-            <div class="stat-label">Delivery</div>
+        </div>
+        <div class="project-info">
+          <div class="project-category">${p.category}</div>
+          <h3 class="project-title">${p.title}</h3>
+          <p class="project-desc">${p.desc}</p>
+          <div class="project-tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
+          <div class="project-features">${p.features.map(f => `<span>${f}</span>`).join('')}</div>
+          <div class="project-links">
+            <a href="${p.live}" target="_blank" rel="noopener" class="btn-live">Live Demo</a>
+            <a href="${p.code}" target="_blank" rel="noopener" class="btn-code">Source Code</a>
           </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat">
-            <div class="stat-num" data-counter="100" data-suffix="%">0%</div>
-            <div class="stat-label">Responsive</div>
+          <div class="project-qr">
+            <img src="${generateQR(p.live)}" alt="QR Code ${p.title}" loading="lazy" width="80" height="80">
+            <div class="project-qr-text">Scan to visit<br><strong>${p.title}</strong></div>
           </div>
         </div>
+      </article>
+    `).join('');
+
+    if (!isDesktop || prefersReduced) return;
+
+    $$('[data-tilt]').forEach(card => {
+      let raf = null, latest = null;
+      card.addEventListener('mousemove', e => {
+        latest = e;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          if (!latest) { raf = null; return; }
+          const r = card.getBoundingClientRect();
+          const x = (latest.clientX - r.left) / r.width  - 0.5;
+          const y = (latest.clientY - r.top)  / r.height - 0.5;
+          const max = 6;
+          card.style.transform =
+            `perspective(1200px) rotateX(${(-y*max).toFixed(2)}deg) rotateY(${(x*max).toFixed(2)}deg) translateZ(6px)`;
+          raf = null;
+        });
+      });
+      card.addEventListener('mouseleave', () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = null; latest = null; card.style.transform = '';
+      });
+    });
+  })();
+
+  /* ============================================================
+     RENDER SKILLS
+  ============================================================ */
+  (function renderSkills() {
+    const grid = $('#skills-grid');
+    if (!grid) return;
+    grid.innerHTML = SKILLS.map((s, i) => `
+      <div class="skill-card" data-reveal style="transition-delay:${Math.min(i*70,280)}ms">
+        <div class="skill-icon">${s.icon}</div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
       </div>
-    </section>
+    `).join('');
+  })();
 
-    <!-- Marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>WEB DESIGN</span><span>✦</span>
-        <span>DEVELOPMENT</span><span>✦</span>
-        <span>BRANDING</span><span>✦</span>
-        <span>RESPONSIVE</span><span>✦</span>
-        <span>SEO</span><span>✦</span>
-        <span>24H DELIVERY</span><span>✦</span>
-        <span>WEB DESIGN</span><span>✦</span>
-        <span>DEVELOPMENT</span><span>✦</span>
-        <span>BRANDING</span><span>✦</span>
-        <span>RESPONSIVE</span><span>✦</span>
-        <span>SEO</span><span>✦</span>
-        <span>24H DELIVERY</span><span>✦</span>
-      </div>
-    </div>
-
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
-      <div class="container">
-        <header class="section-header" data-reveal>
-          <span class="section-tag">PORTFOLIO</span>
-          <h2>My <em>projects</em></h2>
-          <p>Real projects, tested and approved by clients</p>
-        </header>
-        <div class="projects-grid" id="projects-grid"></div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-      <div class="container">
-        <header class="section-header" data-reveal>
-          <span class="section-tag">SKILLS</span>
-          <h2>What I <em>master</em></h2>
-          <p>Tools and technologies I use to ship polished websites</p>
-        </header>
-        <div class="skills-grid" id="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <header class="section-header" data-reveal>
-          <span class="section-tag">CONTACT</span>
-          <h2>Let's work <em>together</em></h2>
-          <p>Your professional site in 24h</p>
-        </header>
-
-        <div class="contact-grid">
-          <div class="contact-info" id="contactInfo" data-reveal></div>
-
-          <form class="contact-form" id="contactForm" data-reveal novalidate>
-            <label for="contactName" class="sr-only">Your name</label>
-            <input type="text" id="contactName" name="name" placeholder="Your name" required autocomplete="name">
-
-            <label for="contactPhone" class="sr-only">Your phone</label>
-            <input type="tel" id="contactPhone" name="phone" placeholder="Your phone" required autocomplete="tel" inputmode="tel">
-
-            <label for="contactMessage" class="sr-only">Tell me about your project</label>
-            <textarea id="contactMessage" name="message" placeholder="Tell me about your project..." rows="4" required></textarea>
-
-            <button type="submit">Send via WhatsApp</button>
-          </form>
+  /* ============================================================
+     RENDER CONTACT
+  ============================================================ */
+  (function renderContacts() {
+    const wrap = $('#contactInfo');
+    if (!wrap) return;
+    wrap.innerHTML = CONTACTS.map(c => `
+      <div class="contact-item">
+        <div class="contact-icon-svg">${c.icon}</div>
+        <div>
+          <strong>${c.label}</strong>
+          <span>${c.value}</span>
         </div>
       </div>
-    </section>
-  </main>
+    `).join('');
+  })();
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p>© <span id="year">2024</span> Farouk Khalfaoui — Web Developer</p>
-    </div>
-  </footer>
+  /* ============================================================
+     REVEAL ON SCROLL
+  ============================================================ */
+  (function reveal() {
+    const items = $$('[data-reveal]');
+    if (!items.length) return;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    items.forEach(el => obs.observe(el));
+  })();
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/213551837779" class="fab-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer" data-magnetic>
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-    </svg>
-  </a>
+  /* ============================================================
+     COUNTERS
+  ============================================================ */
+  (function counters() {
+    const els = $$('[data-counter]');
+    if (!els.length) return;
+    const animate = el => {
+      const target = parseInt(el.dataset.counter, 10) || 0;
+      const suffix = el.dataset.suffix || '';
+      const dur = 1600;
+      const start = performance.now();
+      const frame = now => {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.floor(eased * target) + suffix;
+        if (t < 1) requestAnimationFrame(frame);
+        else el.textContent = target + suffix;
+      };
+      requestAnimationFrame(frame);
+    };
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      els.forEach(el => { el.textContent = (parseInt(el.dataset.counter, 10) || 0) + (el.dataset.suffix || ''); });
+      return;
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { animate(entry.target); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    els.forEach(el => obs.observe(el));
+  })();
 
-  <!-- ربط ملف JavaScript -->
-  <script src="script.js"></script>
-</body>
-</html>
+  /* ============================================================
+     CONTACT FORM
+  ============================================================ */
+  (function contactForm() {
+    const form = $('#contactForm');
+    if (!form) return;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const message = form.message.value.trim();
+      if (!name || !phone || !message) { form.reportValidity(); return; }
+      const text = `Hello Farouk! 👋\n\nName: ${name}\nPhone: ${phone}\n\nProject:\n${message}`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      const btn = form.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.textContent = 'Opening WhatsApp…'; btn.disabled = true;
+      setTimeout(() => { btn.textContent = original; btn.disabled = false; form.reset(); }, 1600);
+    });
+  })();
+
+  /* ============================================================
+     INIT
+  ============================================================ */
+  initMagnetic();
+  (function year() { const el = $('#year'); if (el) el.textContent = new Date().getFullYear(); })();
+
+})();
