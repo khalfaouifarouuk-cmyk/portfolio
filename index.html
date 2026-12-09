@@ -1,295 +1,339 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مطور مواقع ويب | Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-:root{--dark:#0a0a14;--dark2:#12121f;--gold:#f5b921;--blue:#4d7cff;--txt:#e8e8f0;--muted:#9a9ab0}
-body{background:var(--dark);color:var(--txt);line-height:1.7;overflow-x:hidden}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farouk Khalfaoui — Développeur Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; line-height: 1.6; overflow-x: hidden; }
+    .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    em { font-style: italic; color: #d4a574; }
 
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(0.45);transform:scale(1.05)}
-.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,20,0.7),rgba(10,10,20,0.5),rgba(77,124,255,0.2));z-index:1}
-.hero>*{position:relative;z-index:2}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(39,174,96,0.2);border:1px solid rgba(39,174,96,0.5);color:#2ecc71;padding:10px 22px;border-radius:50px;font-size:1rem;font-weight:700;margin-bottom:25px;backdrop-filter:blur(10px)}
-.badge::before{content:'';width:9px;height:9px;background:#2ecc71;border-radius:50%;animation:blink 1.5s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
-.hero h1{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:900;line-height:1.2;margin-bottom:20px;text-shadow:0 4px 30px rgba(0,0,0,0.8)}
-.hero h1 span{background:linear-gradient(90deg,var(--gold),#ffd97a,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:clamp(1.1rem,2.8vw,1.35rem);color:#fff;max-width:700px;margin-bottom:35px;text-shadow:0 2px 15px rgba(0,0,0,0.8);opacity:0.95}
-.btns{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
-.btn{padding:16px 40px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1.05rem;transition:.3s}
-.btn-gold{background:linear-gradient(135deg,var(--gold),#e0a500);color:var(--dark);box-shadow:0 8px 30px rgba(245,185,33,0.4)}
-.btn-gold:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(245,185,33,0.6)}
-.btn-ghost{border:2px solid rgba(255,255,255,0.4);color:#fff;backdrop-filter:blur(10px);background:rgba(255,255,255,0.05)}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:rgba(245,185,33,0.1)}
+    /* NAVBAR */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); padding: 1rem 0; z-index: 100; border-bottom: 1px solid rgba(212,165,116,0.2); }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; }
+    .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #fff; }
+    .logo-icon { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #d4a574, #b8895a); display: grid; place-items: center; font-size: 1.2rem; font-weight: 700; }
+    .logo-text { font-size: 1.1rem; font-weight: 700; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+    .nav-links a:hover { color: #d4a574; }
 
-.stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;padding:50px 20px;background:var(--dark2);border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06)}
-.stat{text-align:center}
-.stat h3{font-size:2.8rem;font-weight:900;background:linear-gradient(90deg,var(--gold),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.stat p{color:var(--muted);font-weight:600}
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 6rem 0 3rem; background: radial-gradient(circle at 20% 50%, rgba(212,165,116,0.1), transparent 50%); }
+    .hero-content { text-align: center; }
+    .hero-badge { display: inline-block; background: rgba(212,165,116,0.15); color: #d4a574; padding: 0.5rem 1.2rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; margin-bottom: 1.5rem; border: 1px solid rgba(212,165,116,0.3); }
+    .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero p { font-size: 1.1rem; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 2rem; }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: linear-gradient(135deg, #d4a574, #b8895a); color: #0a0a0a; padding: 1rem 2rem; border-radius: 999px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212,165,116,0.4); }
+    .btn-outline { border: 2px solid rgba(255,255,255,0.3); color: #fff; padding: 1rem 2rem; border-radius: 999px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+    .btn-outline:hover { border-color: #d4a574; color: #d4a574; }
+    .hero-stats { display: flex; justify-content: center; gap: 3rem; margin-top: 3rem; flex-wrap: wrap; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #d4a574; }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
 
-section{padding:90px 20px;max-width:1150px;margin:0 auto}
-.sec-head{text-align:center;margin-bottom:60px}
-.sec-head .tag{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:0.95rem;text-transform:uppercase}
-.sec-head h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;margin:12px 0}
-.sec-head p{color:var(--muted);max-width:600px;margin:0 auto}
+    /* SECTIONS */
+    section { padding: 5rem 0; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-tag { color: #d4a574; font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; margin-bottom: 0.8rem; }
+    .section-header h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.8rem; }
+    .section-header p { color: rgba(255,255,255,0.6); font-size: 1rem; }
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
-.card{background:var(--dark2);border:1px solid rgba(255,255,255,0.07);border-radius:24px;overflow:hidden;transition:.4s}
-.card:hover{transform:translateY(-12px);border-color:var(--gold);box-shadow:0 25px 60px rgba(0,0,0,0.5)}
-.card-img{height:210px;overflow:hidden;position:relative}
-.card-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
-.card:hover .card-img img{transform:scale(1.12)}
-.card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--dark2),transparent 60%)}
-.badge2{position:absolute;top:15px;right:15px;background:rgba(10,10,20,0.8);backdrop-filter:blur(10px);color:var(--gold);padding:6px 16px;border-radius:20px;font-size:0.8rem;font-weight:700;border:1px solid rgba(245,185,33,0.3);z-index:2}
-.card-body{padding:25px}
-.card-body h3{font-size:1.3rem;font-weight:800;margin-bottom:10px}
-.card-body p{color:var(--muted);font-size:0.95rem;margin-bottom:20px}
-.card-body a{display:inline-flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;font-weight:700;transition:.3s}
-.card-body a:hover{gap:14px}
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    .project-card { background: #111; border-radius: 20px; overflow: hidden; transition: 0.3s; border: 1px solid rgba(212,165,116,0.15); }
+    .project-card:hover { transform: translateY(-8px); border-color: #d4a574; box-shadow: 0 20px 50px rgba(212,165,116,0.2); }
+    .project-image { position: relative; height: 250px; overflow: hidden; }
+    .project-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+    .project-card:hover .project-image img { transform: scale(1.1); }
+    .project-overlay { position: absolute; inset: 0; background: rgba(10,10,10,0.7); display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s; }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .btn-view { background: #d4a574; color: #0a0a0a; padding: 0.8rem 1.5rem; border-radius: 999px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+    .btn-view:hover { background: #fff; transform: scale(1.1); }
+    .project-info { padding: 1.5rem; }
+    .project-category { color: #d4a574; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .project-title { font-size: 1.6rem; color: #fff; margin-bottom: 0.8rem; }
+    .project-desc { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.6; }
+    .project-tech { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .project-tech span { background: rgba(212,165,116,0.1); color: #d4a574; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(212,165,116,0.2); }
+    .project-features { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+    .project-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-live, .btn-code { padding: 0.7rem 1.3rem; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: 0.3s; }
+    .btn-live { background: #d4a574; color: #0a0a0a; }
+    .btn-live:hover { background: #fff; }
+    .btn-code { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-code:hover { border-color: #d4a574; color: #d4a574; }
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
-.step{background:var(--dark2);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:35px 25px;text-align:center;transition:.3s}
-.step:hover{border-color:var(--blue);transform:translateY(-6px)}
-.step .num{width:60px;height:60px;background:linear-gradient(135deg,var(--gold),#e0a500);color:var(--dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;margin:0 auto 20px}
-.step h3{font-weight:800;margin-bottom:10px}
-.step p{color:var(--muted);font-size:0.95rem}
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .skill-card { background: #111; padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(212,165,116,0.15); transition: 0.3s; }
+    .skill-card:hover { border-color: #d4a574; transform: translateY(-3px); }
+    .skill-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .skill-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .skill-card p { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
 
-.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
-.t-card{background:var(--dark2);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:30px;position:relative}
-.t-card::before{content:'"';position:absolute;top:10px;left:20px;font-size:5rem;color:rgba(245,185,33,0.15);font-family:serif;line-height:1}
-.stars{color:var(--gold);margin-bottom:15px;font-size:0.9rem}
-.t-card p{color:var(--txt);margin-bottom:20px;font-size:1rem;line-height:1.8}
-.t-name{display:flex;align-items:center;gap:12px}
-.t-ava{width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--dark)}
-.t-name strong{display:block;font-size:0.95rem}
-.t-name span{color:var(--muted);font-size:0.85rem}
+    /* CONTACT */
+    .contact { background: linear-gradient(135deg, #111, #1a1a1a); }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; }
+    .contact-icon { font-size: 2rem; }
+    .contact-item strong { display: block; color: #fff; }
+    .contact-item span { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form input, .contact-form textarea { padding: 1rem; background: #0a0a0a; border: 1px solid rgba(212,165,116,0.2); border-radius: 12px; color: #fff; font-family: inherit; font-size: 1rem; outline: none; transition: 0.3s; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: #d4a574; }
+    .contact-form button { background: linear-gradient(135deg, #d4a574, #b8895a); color: #0a0a0a; padding: 1rem; border-radius: 999px; border: none; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s; font-family: inherit; }
+    .contact-form button:hover { transform: translateY(-3px); }
 
-.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
-.p-card{background:var(--dark2);border:1px solid rgba(255,255,255,0.07);border-radius:24px;padding:40px 30px;text-align:center;transition:.3s;position:relative}
-.p-card:hover{transform:translateY(-10px)}
-.p-card.hot{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(245,185,33,0.08),var(--dark2))}
-.hot-tag{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:var(--gold);color:var(--dark);padding:5px 20px;border-radius:20px;font-size:0.8rem;font-weight:800}
-.p-card h3{font-size:1.2rem;font-weight:800;color:var(--muted)}
-.p-card .price{font-size:2.6rem;font-weight:900;color:var(--gold);margin:18px 0}
-.p-card .price small{font-size:1rem;color:var(--muted)}
-.p-card ul{list-style:none;text-align:right;margin:25px 0}
-.p-card li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:var(--txt);font-size:0.95rem}
-.p-card li i{color:#2ecc71;margin-left:10px}
+    /* FOOTER */
+    .footer { background: #050505; padding: 2rem 0; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.9rem; border-top: 1px solid rgba(212,165,116,0.1); }
 
-.qr-box{background:linear-gradient(135deg,rgba(245,185,33,0.1),rgba(77,124,255,0.1));border:1px solid rgba(245,185,33,0.3);border-radius:30px;padding:60px 30px;text-align:center;max-width:700px;margin:0 auto}
-.qr-box h2{font-size:2rem;font-weight:900;margin-bottom:15px}
-.qr-box h2 span{color:var(--gold)}
-.qr-box>p{color:var(--muted);margin-bottom:30px}
-.qr-frame{background:#fff;padding:20px;border-radius:20px;display:inline-block;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
-.qr-frame img{width:220px;height:220px;display:block}
-.qr-box .note{color:var(--gold);font-weight:700;margin-top:25px}
+    /* FAB */
+    .fab-wa { position: fixed; right: 15px; bottom: 15px; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: grid; place-items: center; text-decoration: none; box-shadow: 0 10px 30px rgba(37,211,102,0.5); z-index: 99; transition: 0.3s; animation: pulse 2s infinite; }
+    .fab-wa svg { width: 30px; height: 30px; color: #fff; }
+    .fab-wa:hover { transform: scale(1.1); }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); } 70% { box-shadow: 0 0 0 20px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
 
-.cta-final{background:linear-gradient(135deg,var(--blue),var(--gold));border-radius:30px;padding:70px 30px;text-align:center;color:var(--dark);max-width:1150px;margin:0 auto}
-.cta-final h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;margin-bottom:15px}
-.cta-final p{font-size:1.15rem;margin-bottom:30px;opacity:0.9}
-.cta-final .btn{background:var(--dark);color:var(--gold);font-size:1.15rem;padding:18px 50px}
-.cta-final .btn:hover{transform:translateY(-4px) scale(1.03)}
-
-.wa-float{position:fixed;bottom:25px;left:25px;width:62px;height:62px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;text-decoration:none;z-index:999;box-shadow:0 8px 25px rgba(37,211,102,0.45);animation:bp 2s infinite}
-@keyframes bp{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)}50%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
-
-footer{background:var(--dark2);border-top:1px solid rgba(255,255,255,0.06);text-align:center;padding:35px 20px;color:var(--muted)}
-footer strong{color:var(--gold)}
-
-@media(max-width:600px){.stats{gap:25px}.stat h3{font-size:2rem}section{padding:60px 15px}}
-</style>
+    @media(min-width: 768px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(4, 1fr); }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: flex; }
+    }
+    @media(min-width: 1024px) {
+      .projects-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media(max-width: 767px) {
+      .nav-links { display: none; }
+      .project-features { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="hero">
-<div class="hero-bg"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1920&q=80" alt=""></div>
-<div class="badge">متاح لاستقبال المشاريع</div>
-<h1>أحوّل فكرتك إلى <span>موقع يبيع</span></h1>
-<p>مواقع احترافية للمطاعم، الصالونات والمتاجر — تصميم فخم، سرعة عالية، وطلب مباشر عبر واتساب. موقعك جاهز في 24 ساعة.</p>
-<div class="btns">
-<a href="#work" class="btn btn-gold">شاهد أعمالي</a>
-<a href="#order" class="btn btn-ghost">احجز موقعك</a>
-</div>
-</div>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">F</div>
+        <div class="logo-text">FAROUK <span style="color:#d4a574">K.</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#projects">Projets</a>
+        <a href="#skills">Compétences</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
 
-<div class="stats">
-<div class="stat"><h3>+6</h3><p>مواقع منجزة</p></div>
-<div class="stat"><h3>24h</h3><p>سرعة التسليم</p></div>
-<div class="stat"><h3>100%</h3><p>متجاوب</p></div>
-<div class="stat"><h3>0</h3><p>تكاليف شهرية</p></div>
-</div>
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">✦ DÉVELOPPEUR WEB</div>
+      <h1>Je crée des sites<br>qui <em>vendent</em></h1>
+      <p>Sites professionnels pour restaurants, salons et boutiques — design luxueux, livraison en 24h, commande directe via WhatsApp.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">Voir mes projets</a>
+        <a href="#contact" class="btn-outline">Me contacter</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">6+</div><div class="stat-label">Projets</div></div>
+        <div><div class="stat-num">24h</div><div class="stat-label">Livraison</div></div>
+        <div><div class="stat-num">100%</div><div class="stat-label">Responsive</div></div>
+      </div>
+    </div>
+  </section>
 
-<section id="work">
-<div class="sec-head">
-<div class="tag">Portfolio</div>
-<h2>مشاريع حقيقية، جرّبها بنفسك</h2>
-<p>كل موقع حيّ وتقدر تتفقدو دوك — اضغط على "معاينة"</p>
-</div>
-<div class="grid">
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">✦ PORTFOLIO</div>
+        <h2>Mes <em>réalisations</em></h2>
+        <p>Des projets réels, testés et approuvés</p>
+      </div>
+      <div class="projects-grid">
 
-<div class="card">
-<div class="card-img">
-<span class="badge2">عطور فاخرة</span>
-<img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80" alt="">
-</div>
-<div class="card-body">
-<h3>Lamsa DZ ✨</h3>
-<p>متجر عطور فاخرة + 58 ولاية + طلب واتساب + تصميم Luxury</p>
-<a href="https://khalfaouifarouuk-cmyk.github.io/lamsa-dz-/" target="_blank">معاينة <i class="fas fa-arrow-left"></i></a>
-</div>
-</div>
+        <!-- LAMSA DZ -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80" alt="LAMSA DZ">
+            <div class="project-overlay"><a href="https://khalfaouifarouuk-cmyk.github.io/lamsa-dz-/" target="_blank" class="btn-view">👁️ Voir</a></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">🌟 E-COMMERCE LUXE</div>
+            <h3 class="project-title">LAMSA DZ</h3>
+            <p class="project-desc">Boutique de parfums de luxe — 6 produits, design noir & or, commande WhatsApp directe, QR Code.</p>
+            <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JS</span><span>Mobile-First</span></div>
+            <div class="project-features"><span>✅ 6 produits</span><span>✅ WhatsApp Order</span><span>✅ QR Code</span><span>✅ Design Luxe</span></div>
+            <div class="project-links">
+              <a href="https://khalfaouifarouuk-cmyk.github.io/lamsa-dz-/" target="_blank" class="btn-live">🌐 Live</a>
+              <a href="https://github.com/khalfaouifarouuk-cmyk/lamsa-dz-" target="_blank" class="btn-code">💻 Code</a>
+            </div>
+          </div>
+        </div>
 
-<div class="card">
-<div class="card-img">
-<span class="badge2">مقهى</span>
-<img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80" alt="">
-</div>
-<div class="card-body">
-<h3>مقهى نور ☕</h3>
-<p>قائمة مشروبات + طلب واتساب + معرض أجواء</p>
-<a href="https://khalfaouifarouuk-cmyk.github.io/cafe-nour/" target="_blank">معاينة <i class="fas fa-arrow-left"></i></a>
-</div>
-</div>
+        <!-- Café Nour -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Café Nour">
+            <div class="project-overlay"><a href="https://khalfaouifarouuk-cmyk.github.io/cafe-nour/" target="_blank" class="btn-view">👁️ Voir</a></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">☕ RESTAURATION</div>
+            <h3 class="project-title">Café Nour</h3>
+            <p class="project-desc">Site de café artisanal — menu interactif avec filtres, galerie ambiance, témoignages clients.</p>
+            <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JS</span><span>Tabs</span></div>
+            <div class="project-features"><span>✅ Menu filtré</span><span>✅ Galerie</span><span>✅ Avis clients</span><span>✅ Timeline</span></div>
+            <div class="project-links">
+              <a href="https://khalfaouifarouuk-cmyk.github.io/cafe-nour/" target="_blank" class="btn-live">🌐 Live</a>
+              <a href="https://github.com/khalfaouifarouuk-cmyk/cafe-nour" target="_blank" class="btn-code">💻 Code</a>
+            </div>
+          </div>
+        </div>
 
-<div class="card">
-<div class="card-img">
-<span class="badge2">مطعم</span>
-<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="">
-</div>
-<div class="card-body">
-<h3>برجر هاوس 🍔</h3>
-<p>قائمة أطباق + طلب سريع + QR للزبائن</p>
-<a href="https://khalfaouifarouuk-cmyk.github.io/burger-house/" target="_blank">معاينة <i class="fas fa-arrow-left"></i></a>
-</div>
-</div>
+        <!-- Flame Burger -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450658cf?w=600&q=80" alt="Flame Burger">
+            <div class="project-overlay"><a href="https://khalfaouifarouuk-cmyk.github.io/flame-burger/" target="_blank" class="btn-view">👁️ Voir</a></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">🔥 FAST FOOD</div>
+            <h3 class="project-title">Flame Burger</h3>
+            <p class="project-desc">Burgers flambés — design noir & orange, menu par catégories, promo bar animée, galerie.</p>
+            <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JS</span><span>Animations</span></div>
+            <div class="project-features"><span>✅ Menu tabs</span><span>✅ Promo bar</span><span>✅ Avis</span><span>✅ Galerie</span></div>
+            <div class="project-links">
+              <a href="https://khalfaouifarouuk-cmyk.github.io/flame-burger/" target="_blank" class="btn-live">🌐 Live</a>
+              <a href="https://github.com/khalfaouifarouuk-cmyk/flame-burger" target="_blank" class="btn-code">💻 Code</a>
+            </div>
+          </div>
+        </div>
 
-<div class="card">
-<div class="card-img">
-<span class="badge2">صالون</span>
-<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="">
-</div>
-<div class="card-body">
-<h3>صالون الأناقة 💈</h3>
-<p>حجز مواعيد ذكي + خدمات + QR Code</p>
-<a href="https://khalfaouifarouuk-cmyk.github.io/barber-shop/" target="_blank">معاينة <i class="fas fa-arrow-left"></i></a>
-</div>
-</div>
+        <!-- Mariposa Parfums -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1594035910387-fea081ae7aec?w=600&q=80" alt="Mariposa Parfums">
+            <div class="project-overlay"><a href="https://khalfaouifarouuk-cmyk.github.io/Mariposa-parfums/" target="_blank" class="btn-view">👁️ Voir</a></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">🦋 E-COMMERCE FÉMININ</div>
+            <h3 class="project-title">Mariposa Parfums</h3>
+            <p class="project-desc">Boutique Zara Dupes — 26 parfums, 3 catégories (Femme/Homme/Unisexe), prix barrés, badges, avis.</p>
+            <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JS</span><span>Filtres</span></div>
+            <div class="project-features"><span>✅ 26 produits</span><span>✅ 3 catégories</span><span>✅ Badges & Promos</span><span>✅ Avis clients</span></div>
+            <div class="project-links">
+              <a href="https://khalfaouifarouuk-cmyk.github.io/Mariposa-parfums/" target="_blank" class="btn-live">🌐 Live</a>
+              <a href="https://github.com/khalfaouifarouuk-cmyk/Mariposa-parfums" target="_blank" class="btn-code">💻 Code</a>
+            </div>
+          </div>
+        </div>
 
-<div class="card">
-<div class="card-img">
-<span class="badge2">تجميل</span>
-<img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="">
-</div>
-<div class="card-body">
-<h3>صالون الجمال 💅</h3>
-<p>باقات العروس + حجز + تصميم أنثوي فاخر</p>
-<a href="https://khalfaouifarouuk-cmyk.github.io/beauty-salon/" target="_blank">معاينة <i class="fas fa-arrow-left"></i></a>
-</div>
-</div>
+        <!-- Barber Shop -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="Barber Shop">
+            <div class="project-overlay"><a href="https://khalfaouifarouuk-cmyk.github.io/barber-shop/" target="_blank" class="btn-view">👁️ Voir</a></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">💈 SALON HOMME</div>
+            <h3 class="project-title">Barber Shop</h3>
+            <p class="project-desc">Salon de coiffure masculin — réservation WhatsApp, services, galerie coupes, horaires.</p>
+            <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JS</span><span>Réservation</span></div>
+            <div class="project-features"><span>✅ Réservation</span><span>✅ Services</span><span>✅ Galerie</span><span>✅ Horaires</span></div>
+            <div class="project-links">
+              <a href="https://khalfaouifarouuk-cmyk.github.io/barber-shop/" target="_blank" class="btn-live">🌐 Live</a>
+              <a href="https://github.com/khalfaouifarouuk-cmyk/barber-shop" target="_blank" class="btn-code">💻 Code</a>
+            </div>
+          </div>
+        </div>
 
-<div class="card">
-<div class="card-img">
-<span class="badge2">متجر</span>
-<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80" alt="">
-</div>
-<div class="card-body">
-<h3>متجر الأناقة 🛍️</h3>
-<p>منتجات + زر طلب مباشر لكل منتج</p>
-<a href="https://khalfaouifarouuk-cmyk.github.io/online-store/" target="_blank">معاينة <i class="fas fa-arrow-left"></i></a>
-</div>
-</div>
+        <!-- Beauty Salon -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Beauty Salon">
+            <div class="project-overlay"><a href="https://khalfaouifarouuk-cmyk.github.io/beauty-salon/" target="_blank" class="btn-view">👁️ Voir</a></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">💅 SALON FEMME</div>
+            <h3 class="project-title">Beauty Salon</h3>
+            <p class="project-desc">Salon de beauté féminin — design rose & or, paquets mariée, réservation, galerie.</p>
+            <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JS</span><span>Réservation</span></div>
+            <div class="project-features"><span>✅ Paquets mariée</span><span>✅ Réservation</span><span>✅ Galerie</span><span>✅ Design féminin</span></div>
+            <div class="project-links">
+              <a href="https://khalfaouifarouuk-cmyk.github.io/beauty-salon/" target="_blank" class="btn-live">🌐 Live</a>
+              <a href="https://github.com/khalfaouifarouuk-cmyk/beauty-salon" target="_blank" class="btn-code">💻 Code</a>
+            </div>
+          </div>
+        </div>
 
-</div>
-</section>
+      </div>
+    </div>
+  </section>
 
-<section>
-<div class="sec-head">
-<div class="tag">Process</div>
-<h2>كيفاش نخدم؟ 3 خطوات فقط</h2>
-</div>
-<div class="steps">
-<div class="step"><div class="num">1</div><h3>تواصل معي</h3><p>أرسل لي رسالة واتساب بفكرتك ونوع نشاطك</p></div>
-<div class="step"><div class="num">2</div><h3>أصمّم خلال 24 ساعة</h3><p>نسلّمك الموقع حيّ على رابط خاص بك</p></div>
-<div class="step"><div class="num">3</div><h3>انشر وطبع QR</h3><p>حط الكود في محلك، الزبون يمسح ويطلب</p></div>
-</div>
-</section>
+  <section id="skills" style="background:#111;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">✦ COMPÉTENCES</div>
+        <h2>Ce que je <em>maîtrise</em></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-icon">🎨</div><h3>Design UI/UX</h3><p>Interfaces modernes et élégantes</p></div>
+        <div class="skill-card"><div class="skill-icon">📱</div><h3>Mobile-First</h3><p>100% responsive sur tous écrans</p></div>
+        <div class="skill-card"><div class="skill-icon">⚡</div><h3>Performance</h3><p>Sites rapides et optimisés</p></div>
+        <div class="skill-card"><div class="skill-icon">🚀</div><h3>Livraison 24h</h3><p>Site prêt en une journée</p></div>
+      </div>
+    </div>
+  </section>
 
-<section>
-<div class="sec-head">
-<div class="tag">Reviews</div>
-<h2>ماذا قال أصحاب المشاريع؟</h2>
-</div>
-<div class="testi">
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">✦ CONTACT</div>
+        <h2>Travaillons <em>ensemble</em></h2>
+        <p>Votre site professionnel en 24h</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item"><div class="contact-icon">📱</div><div><strong>WhatsApp</strong><span>0551 83 77 79</span></div></div>
+          <div class="contact-item"><div class="contact-icon">📧</div><div><strong>Email</strong><span>contact@farouk.dz</span></div></div>
+          <div class="contact-item"><div class="contact-icon">📍</div><div><strong>Localisation</strong><span>Algérie — Remote</span></div></div>
+          <div class="contact-item"><div class="contact-icon">⏰</div><div><strong>Disponibilité</strong><span>Lun-Dim: 9h-22h</span></div></div>
+        </div>
+        <form class="contact-form" onsubmit="sendWhatsApp(event)">
+          <input type="text" id="contactName" placeholder="Votre nom" required>
+          <input type="tel" id="contactPhone" placeholder="Votre téléphone" required>
+          <textarea id="contactMessage" placeholder="Votre projet..." rows="4" required></textarea>
+          <button type="submit">📱 Envoyer sur WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
 
-<div class="t-card">
-<div class="stars">★★★★★</div>
-<p>"موقع طلع أحسن وخفيف ضريف، زبون ميدوخش 😍"</p>
-<div class="t-name">
-<div class="t-ava">ر</div>
-<div><strong>ريم</strong><span>صاحبة صالون تجميل</span></div>
-</div>
-</div>
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 Farouk Khalfaoui — Développeur Web 🇩🇿</p>
+    </div>
+  </footer>
 
-<div class="t-card">
-<div class="stars">★★★★★</div>
-<p>"طباعة Code QR أحسن فكرة! باه زبون ميتعبش، يدخل ديراكت للصفحة ويطلب من داره 🍔"</p>
-<div class="t-name">
-<div class="t-ava">ك</div>
-<div><strong>كريم</strong><span>صاحب مطعم برجر</span></div>
-</div>
-</div>
+  <a href="https://wa.me/213551837779" class="fab-wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.2-.2.3-.7.9-.8 1-.1.2-.3.2-.5.1-.7-.3-1.4-.6-2-1.2-.5-.5-.9-1.1-1.3-1.7-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5 0-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-.9 1.6-.9 2.6.1 1.1.5 2.1 1.2 3 1.4 2 3.1 3.6 5.2 4.6 1 .4 1.7.7 2.5.9.8.2 1.5.2 2.3.1.8-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2z"/></svg>
+  </a>
 
-<div class="t-card">
-<div class="stars">★★★★★</div>
-<p>"سعر معقول، خدمة نظيفة، الموقع سهل الاستعمال على التليفون. تعامل راقي 💈"</p>
-<div class="t-name">
-<div class="t-ava">ي</div>
-<div><strong>ياسين</strong><span>حلاق محترف</span></div>
-</div>
-</div>
-
-</div>
-</section>
-
-<section>
-<div class="sec-head">
-<div class="tag">Pricing</div>
-<h2>باقات تناسب الجميع</h2>
-<p>بدون اشتراك شهري — تدفع مرة وحدة والموقع يبقى ديالك</p>
-</div>
-<div class="price-grid">
-<div class="p-card"><h3>الأساسية</h3><div class="price">5,000 <small>د.ج</small></div><ul><li><i class="fas fa-check"></i> صفحة واحدة كاملة</li><li><i class="fas fa-check"></i> تصميم متجاوب</li><li><i class="fas fa-check"></i> رابط مجاني</li><li><i class="fas fa-check"></i> زر واتساب</li></ul><a href="https://wa.me/213551837779?text=أريد%20الباقة%20الأساسية" class="btn btn-ghost" style="color:var(--gold);border-color:var(--gold)">اطلبها</a></div>
-<div class="p-card hot"><div class="hot-tag">الأكثر طلباً</div><h3>الاحترافية</h3><div class="price">10,000 <small>د.ج</small></div><ul><li><i class="fas fa-check"></i> كل شيء في الأساسية</li><li><i class="fas fa-check"></i> نظام حجز / طلب</li><li><i class="fas fa-check"></i> QR Code للطباعة</li><li><i class="fas fa-check"></i> معرض أعمال</li><li><i class="fas fa-check"></i> دعم شهر كامل</li></ul><a href="https://wa.me/213551837779?text=أريد%20الباقة%20الاحترافية" class="btn btn-gold">اطلبها</a></div>
-<div class="p-card"><h3>الأعمال</h3><div class="price">20,000 <small>د.ج</small></div><ul><li><i class="fas fa-check"></i> كل مميزات الاحترافية</li><li><i class="fas fa-check"></i> دومين خاص .com</li><li><i class="fas fa-check"></i> بريد رسمي</li><li><i class="fas fa-check"></i> تحسين SEO</li><li><i class="fas fa-check"></i> دعم 3 أشهر</li></ul><a href="https://wa.me/213551837779?text=أريد%20باقة%20الأعمال" class="btn btn-ghost" style="color:var(--gold);border-color:var(--gold)">اطلبها</a></div>
-</div>
-</section>
-
-<section>
-<div class="qr-box">
-<h2>امسح الكود وشاهد <span>البورتفوليو</span></h2>
-<p>شارك هذا الكود مع أي شخص مهتم — يفتح الصفحة مباشرة</p>
-<div class="qr-frame"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://khalfaouifarouuk-cmyk.github.io/portfolio/" alt="QR"></div>
-<div class="note">📱 افتح كاميرا هاتفك وامسح</div>
-</div>
-</section>
-
-<section id="order">
-<div class="cta-final">
-<h2>موقعك يبعد عنك رسالة واحدة 🚀</h2>
-<p>أماكن محدودة هذا الشهر — لا تفوّت الفرصة</p>
-<a href="https://wa.me/213551837779?text=مرحباً،%20أريد%20طلب%20موقع%20ويب" class="btn">تواصل على واتساب</a>
-</div>
-</section>
-
-<footer><p>© 2024 <strong>مطور مواقع ويب</strong> — جميع الحقوق محفوظة</p></footer>
-<a href="https://wa.me/213551837779?text=مرحباً،%20أريد%20طلب%20موقع%20ويب" class="wa-float"><i class="fab fa-whatsapp"></i></a>
-
+  <script>
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value;
+      const phone = document.getElementById('contactPhone').value;
+      const message = document.getElementById('contactMessage').value;
+      const msg = `Bonjour Farouk!\nNom: ${name}\nTéléphone: ${phone}\nProjet: ${message}`;
+      window.open(`https://wa.me/213551837779?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
 </body>
 </html>
