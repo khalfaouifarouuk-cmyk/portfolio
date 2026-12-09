@@ -405,16 +405,17 @@ section {
   justify-content: center;
 }
 
-.project-emoji {
-  font-size: 6rem;
+.project-image svg {
+  width: 120px;
+  height: 120px;
   position: relative;
   z-index: 2;
   filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
   transition: var(--transition);
 }
 
-.project-card:hover .project-emoji {
-  transform: scale(1.2) rotate(-5deg);
+.project-card:hover .project-image svg {
+  transform: scale(1.15) rotate(-5deg);
 }
 
 .project-overlay {
