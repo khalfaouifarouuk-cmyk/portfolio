@@ -26,60 +26,66 @@ const PROJECTS = [
   { icon: ICONS.brush, gradient: "linear-gradient(135deg, #f3e5f5 0%, #e1bee7 50%, #ce93d8 100%)", category: "WOMEN'S SALON", title: "Beauty Salon", desc: "Women's beauty salon — pink & gold design, bridal packages, booking, gallery.", tech: ["HTML5", "CSS3", "JS", "Booking"], features: ["Bridal packages", "Booking", "Gallery", "Feminine design"], live: "https://khalfaouifarouuk-cmyk.github.io/beauty-salon/", code: "https://github.com/khalfaouifarouuk-cmyk/beauty-salon" }
 ];
 
-function generateQR(url) { return `https://api.qrserver.com/v1/create-qr-code/?size=${CONFIG.qrSize}x${CONFIG.qrSize}&data=${encodeURIComponent(url)}`; }
+const SKILLS = [
+  { icon: ICONS.design, title: "UI/UX Design", desc: "Modern and elegant interfaces that convert visitors into customers" },
+  { icon: ICONS.mobile, title: "Mobile-First", desc: "100% responsive on all screens — phone, tablet, desktop" },
+  { icon: ICONS.performance, title: "Performance", desc: "Fast loading, optimized code, SEO-friendly structure" },
+  { icon: ICONS.rocket, title: "24h Delivery", desc: "Professional site ready in one day — no delays" }
+];
 
-function createProjectCard(project) {
-  const card = document.createElement('div');
-  card.className = 'project-card';
-  card.innerHTML = `
-    <div class="project-image" style="background: ${project.gradient}">
-      <div class="project-icon">${project.icon}</div>
-      <div class="project-overlay"><a href="${project.live}" target="_blank" class="btn-view">View Live</a></div>
-    </div>
-    <div class="project-info">
-      <div class="project-category">${project.category}</div>
-      <h3 class="project-title">${project.title}</h3>
-      <p class="project-desc">${project.desc}</p>
-      <div class="project-tech">${project.tech.map(t => `<span>${t}</span>`).join('')}</div>
-      <div class="project-features">${project.features.map(f => `<span>${f}</span>`).join('')}</div>
-      <div class="project-links">
-        <a href="${project.live}" target="_blank" class="btn-live">Live Demo</a>
-        <a href="${project.code}" target="_blank" class="btn-code">Source Code</a>
-      </div>
-      <div class="project-qr">
-        <img src="${generateQR(project.live)}" alt="QR Code" loading="lazy">
-        <div class="project-qr-text">Scan to visit<br><strong>${project.title}</strong></div>
-      </div>
-    </div>`;
-  return card;
+const CONTACT_ICONS = [ICONS.whatsapp, ICONS.email, ICONS.location, ICONS.clock];
+
+function generateQR(url) {
+  return `https://api.qrserver.com/v1/create-qr-code/?size=${CONFIG.qrSize}x${CONFIG.qrSize}&data=${encodeURIComponent(url)}`;
 }
 
 function renderProjects() {
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
-  PROJECTS.forEach(project => grid.appendChild(createProjectCard(project)));
+  grid.innerHTML = PROJECTS.map(p => `
+    <div class="project-card">
+      <div class="project-image" style="background: ${p.gradient}">
+        <div class="project-icon">${p.icon}</div>
+        <div class="project-overlay"><a href="${p.live}" target="_blank" class="btn-view">View Live</a></div>
+      </div>
+      <div class="project-info">
+        <div class="project-category">${p.category}</div>
+        <h3 class="project-title">${p.title}</h3>
+        <p class="project-desc">${p.desc}</p>
+        <div class="project-tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
+        <div class="project-features">${p.features.map(f => `<span>${f}</span>`).join('')}</div>
+        <div class="project-links">
+          <a href="${p.live}" target="_blank" class="btn-live">Live Demo</a>
+          <a href="${p.code}" target="_blank" class="btn-code">Source Code</a>
+        </div>
+        <div class="project-qr">
+          <img src="${generateQR(p.live)}" alt="QR Code" loading="lazy">
+          <div class="project-qr-text">Scan to visit<br><strong>${p.title}</strong></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
 }
 
 function renderSkills() {
-  const skillsData = [
-    { icon: ICONS.design, title: "UI/UX Design", desc: "Modern and elegant interfaces that convert visitors into customers" },
-    { icon: ICONS.mobile, title: "Mobile-First", desc: "100% responsive on all screens — phone, tablet, desktop" },
-    { icon: ICONS.performance, title: "Performance", desc: "Fast loading, optimized code, SEO-friendly structure" },
-    { icon: ICONS.rocket, title: "24h Delivery", desc: "Professional site ready in one day — no delays" }
-  ];
-  const grid = document.querySelector('.skills-grid');
+  const grid = document.getElementById('skills-grid');
   if (!grid) return;
-  grid.innerHTML = skillsData.map(s => `<div class="skill-card"><div class="skill-icon">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p></div>`).join('');
+  grid.innerHTML = SKILLS.map(s => `
+    <div class="skill-card">
+      <div class="skill-icon">${s.icon}</div>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+    </div>
+  `).join('');
 }
 
 function renderContactIcons() {
   const items = document.querySelectorAll('.contact-item');
-  const icons = [ICONS.whatsapp, ICONS.email, ICONS.location, ICONS.clock];
   items.forEach((item, i) => {
-    if (icons[i]) {
+    if (CONTACT_ICONS[i]) {
       const iconDiv = document.createElement('div');
       iconDiv.className = 'contact-icon-svg';
-      iconDiv.innerHTML = icons[i];
+      iconDiv.innerHTML = CONTACT_ICONS[i];
       item.insertBefore(iconDiv, item.firstChild);
     }
   });
@@ -137,6 +143,12 @@ function initScrollAnimations() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderProjects(); renderSkills(); renderContactIcons(); handleNavbarScroll();
-  initMobileMenu(); initContactForm(); initSmoothScroll(); initScrollAnimations();
+  renderProjects();
+  renderSkills();
+  renderContactIcons();
+  handleNavbarScroll();
+  initMobileMenu();
+  initContactForm();
+  initSmoothScroll();
+  initScrollAnimations();
 });
