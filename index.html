@@ -3,184 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Farouk Khalfaoui — Professional Web Developer specializing in e-commerce, restaurants, and salons websites.">
   <title>Farouk Khalfaoui — Web Developer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; line-height: 1.6; overflow-x: hidden; }
-    .container { width: 92%; max-width: 1200px; margin: 0 auto; }
-    h1, h2, h3 { font-family: 'Playfair Display', serif; }
-    em { font-style: italic; color: #d4a574; }
-
-    /* NAVBAR */
-    .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); padding: 1rem 0; z-index: 100; border-bottom: 1px solid rgba(212,165,116,0.2); }
-    .nav-container { display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; }
-    .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #fff; }
-    .logo-icon { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #d4a574, #b8895a); display: grid; place-items: center; font-size: 1.2rem; font-weight: 700; color: #0a0a0a; }
-    .logo-text { font-size: 1.1rem; font-weight: 700; letter-spacing: 1px; }
-    .logo-text span { color: #d4a574; }
-    .nav-links { display: flex; gap: 2rem; }
-    .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
-    .nav-links a:hover { color: #d4a574; }
-
-    /* HERO */
-    .hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 6rem 0 3rem; background: radial-gradient(circle at 20% 50%, rgba(212,165,116,0.1), transparent 50%); }
-    .hero-content { text-align: center; }
-    .hero-badge { display: inline-block; background: rgba(212,165,116,0.15); color: #d4a574; padding: 0.5rem 1.2rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; margin-bottom: 1.5rem; border: 1px solid rgba(212,165,116,0.3); }
-    .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.1; margin-bottom: 1.5rem; }
-    .hero p { font-size: 1.1rem; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 2rem; }
-    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-primary { background: linear-gradient(135deg, #d4a574, #b8895a); color: #0a0a0a; padding: 1rem 2rem; border-radius: 999px; text-decoration: none; font-weight: 700; transition: 0.3s; }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212,165,116,0.4); }
-    .btn-outline { border: 2px solid rgba(255,255,255,0.3); color: #fff; padding: 1rem 2rem; border-radius: 999px; text-decoration: none; font-weight: 700; transition: 0.3s; }
-    .btn-outline:hover { border-color: #d4a574; color: #d4a574; }
-    .hero-stats { display: flex; justify-content: center; gap: 3rem; margin-top: 3rem; flex-wrap: wrap; }
-    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #d4a574; }
-    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
-
-    /* SECTIONS */
-    section { padding: 5rem 0; }
-    .section-header { text-align: center; margin-bottom: 3rem; }
-    .section-tag { color: #d4a574; font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; margin-bottom: 0.8rem; }
-    .section-header h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.8rem; }
-    .section-header p { color: rgba(255,255,255,0.6); font-size: 1rem; }
-
-    /* PROJECTS */
-    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
-    .project-card { background: #111; border-radius: 20px; overflow: hidden; transition: 0.3s; border: 1px solid rgba(212,165,116,0.15); }
-    .project-card:hover { transform: translateY(-8px); border-color: #d4a574; box-shadow: 0 20px 50px rgba(212,165,116,0.2); }
-    .project-image { position: relative; height: 250px; overflow: hidden; background: linear-gradient(135deg, #1a1a1a, #2a2a2a); display: flex; align-items: center; justify-content: center; }
-    .project-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
-    .project-card:hover .project-image img { transform: scale(1.1); }
-    .project-image .fallback-icon { position: absolute; font-size: 4rem; opacity: 0.3; }
-    .project-overlay { position: absolute; inset: 0; background: rgba(10,10,10,0.7); display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s; }
-    .project-card:hover .project-overlay { opacity: 1; }
-    .btn-view { background: #d4a574; color: #0a0a0a; padding: 0.8rem 1.5rem; border-radius: 999px; text-decoration: none; font-weight: 700; transition: 0.3s; }
-    .btn-view:hover { background: #fff; transform: scale(1.1); }
-    .project-info { padding: 1.5rem; }
-    .project-category { color: #d4a574; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 0.5rem; }
-    .project-title { font-size: 1.6rem; color: #fff; margin-bottom: 0.8rem; }
-    .project-desc { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.6; }
-    .project-tech { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .project-tech span { background: rgba(212,165,116,0.1); color: #d4a574; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(212,165,116,0.2); }
-    .project-features { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.8); }
-    .project-links { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .btn-live, .btn-code { padding: 0.7rem 1.3rem; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: 0.3s; }
-    .btn-live { background: #d4a574; color: #0a0a0a; }
-    .btn-live:hover { background: #fff; }
-    .btn-code { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.3); }
-    .btn-code:hover { border-color: #d4a574; color: #d4a574; }
-    .project-qr { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(212,165,116,0.15); display: flex; align-items: center; gap: 1rem; }
-    .project-qr img { width: 80px; height: 80px; border-radius: 8px; background: #fff; padding: 4px; }
-    .project-qr-text { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
-
-    /* SKILLS */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-    .skill-card { background: #111; padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(212,165,116,0.15); transition: 0.3s; }
-    .skill-card:hover { border-color: #d4a574; transform: translateY(-3px); }
-    .skill-icon { font-size: 2rem; margin-bottom: 0.8rem; }
-    .skill-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
-    .skill-card p { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
-
-    /* CONTACT */
-    .contact { background: linear-gradient(135deg, #111, #1a1a1a); }
-    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
-    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
-    .contact-item { display: flex; align-items: center; gap: 1rem; }
-    .contact-icon { font-size: 2rem; }
-    .contact-item strong { display: block; color: #fff; }
-    .contact-item span { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
-    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
-    .contact-form input, .contact-form textarea { padding: 1rem; background: #0a0a0a; border: 1px solid rgba(212,165,116,0.2); border-radius: 12px; color: #fff; font-family: inherit; font-size: 1rem; outline: none; transition: 0.3s; }
-    .contact-form input:focus, .contact-form textarea:focus { border-color: #d4a574; }
-    .contact-form button { background: linear-gradient(135deg, #d4a574, #b8895a); color: #0a0a0a; padding: 1rem; border-radius: 999px; border: none; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s; font-family: inherit; }
-    .contact-form button:hover { transform: translateY(-3px); }
-
-    /* FOOTER */
-    .footer { background: #050505; padding: 2rem 0; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.9rem; border-top: 1px solid rgba(212,165,116,0.1); }
-
-    /* FAB */
-    .fab-wa { position: fixed; right: 15px; bottom: 15px; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: grid; place-items: center; text-decoration: none; box-shadow: 0 10px 30px rgba(37,211,102,0.5); z-index: 99; transition: 0.3s; animation: pulse 2s infinite; }
-    .fab-wa svg { width: 30px; height: 30px; color: #fff; }
-    .fab-wa:hover { transform: scale(1.1); }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); } 70% { box-shadow: 0 0 0 20px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
-
-    @media(min-width: 768px) {
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
-      .skills-grid { grid-template-columns: repeat(4, 1fr); }
-      .contact-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: flex; }
-    }
-    @media(min-width: 1024px) {
-      .projects-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media(max-width: 767px) {
-      .nav-links { display: none; }
-      .project-features { grid-template-columns: 1fr; }
-    }
-  </style>
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="nav-container">
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
       <a href="#" class="logo">
         <div class="logo-icon">F</div>
         <div class="logo-text">FAROUK <span>K.</span></div>
       </a>
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
     </div>
   </nav>
 
-  <section class="hero">
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" id="closeMenu">✕</button>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
     <div class="container hero-content">
       <div class="hero-badge">✦ WEB DEVELOPER</div>
       <h1>I build sites<br>that <em>sell</em></h1>
-      <p>Professional websites for restaurants, salons & boutiques — luxury design, 24h delivery, direct WhatsApp orders.</p>
+      <p class="hero-subtitle">Professional websites for restaurants, salons & boutiques — luxury design, 24h delivery, direct WhatsApp orders.</p>
       <div class="hero-cta">
         <a href="#projects" class="btn-primary">View my work</a>
         <a href="#contact" class="btn-outline">Contact me</a>
       </div>
       <div class="hero-stats">
-        <div><div class="stat-num">6+</div><div class="stat-label">Projects</div></div>
-        <div><div class="stat-num">24h</div><div class="stat-label">Delivery</div></div>
-        <div><div class="stat-num">100%</div><div class="stat-label">Responsive</div></div>
+        <div class="stat">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">24h</div>
+          <div class="stat-label">Delivery</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Responsive</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="projects">
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
     <div class="container">
       <div class="section-header">
         <div class="section-tag">✦ PORTFOLIO</div>
         <h2>My <em>projects</em></h2>
-        <p>Real projects, tested and approved</p>
+        <p>Real projects, tested and approved by clients</p>
       </div>
       <div class="projects-grid" id="projects-grid"></div>
     </div>
   </section>
 
-  <section id="skills" style="background:#111;">
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
     <div class="container">
       <div class="section-header">
         <div class="section-tag">✦ SKILLS</div>
         <h2>What I <em>master</em></h2>
       </div>
       <div class="skills-grid">
-        <div class="skill-card"><div class="skill-icon">🎨</div><h3>UI/UX Design</h3><p>Modern and elegant interfaces</p></div>
-        <div class="skill-card"><div class="skill-icon">📱</div><h3>Mobile-First</h3><p>100% responsive on all screens</p></div>
-        <div class="skill-card"><div class="skill-icon">⚡</div><h3>Performance</h3><p>Fast and optimized sites</p></div>
-        <div class="skill-card"><div class="skill-icon">🚀</div><h3>24h Delivery</h3><p>Site ready in one day</p></div>
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>Modern and elegant interfaces that convert visitors into customers</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📱</div>
+          <h3>Mobile-First</h3>
+          <p>100% responsive on all screens — phone, tablet, desktop</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">⚡</div>
+          <h3>Performance</h3>
+          <p>Fast loading, optimized code, SEO-friendly structure</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🚀</div>
+          <h3>24h Delivery</h3>
+          <p>Professional site ready in one day — no delays</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
     <div class="container">
       <div class="section-header">
         <div class="section-tag">✦ CONTACT</div>
@@ -189,146 +124,57 @@
       </div>
       <div class="contact-grid">
         <div class="contact-info">
-          <div class="contact-item"><div class="contact-icon">📱</div><div><strong>WhatsApp</strong><span>0551 83 77 79</span></div></div>
-          <div class="contact-item"><div class="contact-icon">📧</div><div><strong>Email</strong><span>contact@farouk.dz</span></div></div>
-          <div class="contact-item"><div class="contact-icon">📍</div><div><strong>Location</strong><span>Algeria — Remote</span></div></div>
-          <div class="contact-item"><div class="contact-icon">⏰</div><div><strong>Availability</strong><span>Mon-Sun: 9am-10pm</span></div></div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>0551 83 77 79</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>Email</strong>
+              <span>contact@farouk.dz</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Location</strong>
+              <span>Algeria — Remote Worldwide</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div>
+              <strong>Availability</strong>
+              <span>Mon-Sun: 9am-10pm</span>
+            </div>
+          </div>
         </div>
-        <form class="contact-form" onsubmit="sendWhatsApp(event)">
+        <form class="contact-form" id="contactForm">
           <input type="text" id="contactName" placeholder="Your name" required>
           <input type="tel" id="contactPhone" placeholder="Your phone" required>
-          <textarea id="contactMessage" placeholder="Your project..." rows="4" required></textarea>
+          <textarea id="contactMessage" placeholder="Tell me about your project..." rows="4" required></textarea>
           <button type="submit">📱 Send via WhatsApp</button>
         </form>
       </div>
     </div>
   </section>
 
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <p>© 2024 Farouk Khalfaoui — Web Developer 🇩🇿</p>
     </div>
   </footer>
 
+  <!-- FLOATING WHATSAPP -->
   <a href="https://wa.me/213551837779" class="fab-wa" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.2-.2.3-.7.9-.8 1-.1.2-.3.2-.5.1-.7-.3-1.4-.6-2-1.2-.5-.5-.9-1.1-1.3-1.7-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5 0-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-.9 1.6-.9 2.6.1 1.1.5 2.1 1.2 3 1.4 2 3.1 3.6 5.2 4.6 1 .4 1.7.7 2.5.9.8.2 1.5.2 2.3.1.8-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2z"/></svg>
   </a>
 
-  <script>
-    const WHATSAPP = "213551837779";
-
-    const PROJECTS = [
-      {
-        icon: "🌟",
-        category: "LUXE E-COMMERCE",
-        title: "LAMSA DZ",
-        desc: "Luxury perfume boutique — 6 products, black & gold design, direct WhatsApp order, QR Code.",
-        tech: ["HTML5", "CSS3", "JS", "Mobile-First"],
-        features: ["✅ 6 products", "✅ WhatsApp Order", "✅ QR Code", "✅ Luxury Design"],
-        img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80",
-        live: "https://khalfaouifarouuk-cmyk.github.io/lamsa-dz-/",
-        code: "https://github.com/khalfaouifarouuk-cmyk/lamsa-dz-"
-      },
-      {
-        icon: "☕",
-        category: "RESTAURATION",
-        title: "Café Nour",
-        desc: "Artisanal coffee shop — interactive menu with filters, ambiance gallery, customer testimonials.",
-        tech: ["HTML5", "CSS3", "JS", "Tabs"],
-        features: ["✅ Filtered Menu", "✅ Gallery", "✅ Reviews", "✅ Timeline"],
-        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80",
-        live: "https://khalfaouifarouuk-cmyk.github.io/cafe-nour/",
-        code: "https://github.com/khalfaouifarouuk-cmyk/cafe-nour"
-      },
-      {
-        icon: "🔥",
-        category: "FAST FOOD",
-        title: "Flame Burger",
-        desc: "Flame-grilled burgers — black & orange design, menu by categories, animated promo bar, gallery.",
-        tech: ["HTML5", "CSS3", "JS", "Animations"],
-        features: ["✅ Menu tabs", "✅ Promo bar", "✅ Reviews", "✅ Gallery"],
-        img: "https://images.unsplash.com/photo-1568901346375-23c9450658cf?w=600&q=80",
-        live: "https://khalfaouifarouuk-cmyk.github.io/flame-burger/",
-        code: "https://github.com/khalfaouifarouuk-cmyk/flame-burger"
-      },
-      {
-        icon: "🦋",
-        category: "FEMININE E-COMMERCE",
-        title: "Mariposa Parfums",
-        desc: "Zara Dupes boutique — 26 perfumes, 3 categories (Women/Men/Unisex), crossed prices, badges, reviews.",
-        tech: ["HTML5", "CSS3", "JS", "Filters"],
-        features: ["✅ 26 products", "✅ 3 categories", "✅ Badges & Promos", "✅ Reviews"],
-        img: "https://images.unsplash.com/photo-1594035910387-fea081ae7aec?w=600&q=80",
-        live: "https://khalfaouifarouuk-cmyk.github.io/Mariposa-parfums/",
-        code: "https://github.com/khalfaouifarouuk-cmyk/Mariposa-parfums"
-      },
-      {
-        icon: "💈",
-        category: "MEN'S SALON",
-        title: "Barber Shop",
-        desc: "Men's hair salon — WhatsApp booking, services, haircut gallery, opening hours.",
-        tech: ["HTML5", "CSS3", "JS", "Booking"],
-        features: ["✅ Booking", "✅ Services", "✅ Gallery", "✅ Hours"],
-        img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80",
-        live: "https://khalfaouifarouuk-cmyk.github.io/barber-shop/",
-        code: "https://github.com/khalfaouifarouuk-cmyk/barber-shop"
-      },
-      {
-        icon: "💅",
-        category: "WOMEN'S SALON",
-        title: "Beauty Salon",
-        desc: "Women's beauty salon — pink & gold design, bridal packages, booking, gallery.",
-        tech: ["HTML5", "CSS3", "JS", "Booking"],
-        features: ["✅ Bridal packages", "✅ Booking", "✅ Gallery", "✅ Feminine design"],
-        img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80",
-        live: "https://khalfaouifarouuk-cmyk.github.io/beauty-salon/",
-        code: "https://github.com/khalfaouifarouuk-cmyk/beauty-salon"
-      }
-    ];
-
-    // دالة لإنشاء QR code
-    function generateQR(url) {
-      return `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(url)}`;
-    }
-
-    // دالة لعرض المشاريع
-    const grid = document.getElementById("projects-grid");
-    PROJECTS.forEach(p => {
-      const card = document.createElement("div");
-      card.className = "project-card";
-      card.innerHTML = `
-        <div class="project-image">
-          <div class="fallback-icon">${p.icon}</div>
-          <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.style.display='none'">
-          <div class="project-overlay"><a href="${p.live}" target="_blank" class="btn-view">👁️ View</a></div>
-        </div>
-        <div class="project-info">
-          <div class="project-category">${p.icon} ${p.category}</div>
-          <h3 class="project-title">${p.title}</h3>
-          <p class="project-desc">${p.desc}</p>
-          <div class="project-tech">${p.tech.map(t => `<span>${t}</span>`).join("")}</div>
-          <div class="project-features">${p.features.map(f => `<span>${f}</span>`).join("")}</div>
-          <div class="project-links">
-            <a href="${p.live}" target="_blank" class="btn-live">🌐 Live</a>
-            <a href="${p.code}" target="_blank" class="btn-code">💻 Code</a>
-          </div>
-          <div class="project-qr">
-            <img src="${generateQR(p.live)}" alt="QR Code">
-            <div class="project-qr-text">Scan to visit<br>${p.title}</div>
-          </div>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-
-    function sendWhatsApp(e) {
-      e.preventDefault();
-      const name = document.getElementById('contactName').value;
-      const phone = document.getElementById('contactPhone').value;
-      const message = document.getElementById('contactMessage').value;
-      const msg = `Hello Farouk!\nName: ${name}\nPhone: ${phone}\nProject: ${message}`;
-      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
