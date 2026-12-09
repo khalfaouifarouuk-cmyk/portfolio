@@ -3,16 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Farouk Khalfaoui — Professional Web Developer specializing in e-commerce, restaurants, and salons websites.">
   <title>Farouk Khalfaoui — Web Developer</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#" class="logo">
@@ -25,11 +21,10 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+      <button class="hamburger" id="hamburger">☰</button>
     </div>
   </nav>
 
-  <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobileMenu">
     <button class="close-menu" id="closeMenu">✕</button>
     <ul>
@@ -40,7 +35,6 @@
     </ul>
   </div>
 
-  <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-bg"></div>
     <div class="container hero-content">
@@ -52,25 +46,15 @@
         <a href="#contact" class="btn-outline">Contact me</a>
       </div>
       <div class="hero-stats">
-        <div class="stat">
-          <div class="stat-num">6+</div>
-          <div class="stat-label">Projects</div>
-        </div>
+        <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Projects</div></div>
         <div class="stat-divider"></div>
-        <div class="stat">
-          <div class="stat-num">24h</div>
-          <div class="stat-label">Delivery</div>
-        </div>
+        <div class="stat"><div class="stat-num">24h</div><div class="stat-label">Delivery</div></div>
         <div class="stat-divider"></div>
-        <div class="stat">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Responsive</div>
-        </div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Responsive</div></div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
   <section class="projects" id="projects">
     <div class="container">
       <div class="section-header">
@@ -82,7 +66,6 @@
     </div>
   </section>
 
-  <!-- SKILLS -->
   <section class="skills" id="skills">
     <div class="container">
       <div class="section-header">
@@ -90,31 +73,14 @@
         <h2>What I <em>master</em></h2>
       </div>
       <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon">🎨</div>
-          <h3>UI/UX Design</h3>
-          <p>Modern and elegant interfaces that convert visitors into customers</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon">📱</div>
-          <h3>Mobile-First</h3>
-          <p>100% responsive on all screens — phone, tablet, desktop</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon">⚡</div>
-          <h3>Performance</h3>
-          <p>Fast loading, optimized code, SEO-friendly structure</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon">🚀</div>
-          <h3>24h Delivery</h3>
-          <p>Professional site ready in one day — no delays</p>
-        </div>
+        <div class="skill-card"><h3>UI/UX Design</h3><p>Modern and elegant interfaces that convert visitors into customers</p></div>
+        <div class="skill-card"><h3>Mobile-First</h3><p>100% responsive on all screens — phone, tablet, desktop</p></div>
+        <div class="skill-card"><h3>Performance</h3><p>Fast loading, optimized code, SEO-friendly structure</p></div>
+        <div class="skill-card"><h3>24h Delivery</h3><p>Professional site ready in one day — no delays</p></div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="container">
       <div class="section-header">
@@ -124,54 +90,28 @@
       </div>
       <div class="contact-grid">
         <div class="contact-info">
-          <div class="contact-item">
-            <div class="contact-icon">📱</div>
-            <div>
-              <strong>WhatsApp</strong>
-              <span>0551 83 77 79</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📧</div>
-            <div>
-              <strong>Email</strong>
-              <span>contact@farouk.dz</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📍</div>
-            <div>
-              <strong>Location</strong>
-              <span>Algeria — Remote Worldwide</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">⏰</div>
-            <div>
-              <strong>Availability</strong>
-              <span>Mon-Sun: 9am-10pm</span>
-            </div>
-          </div>
+          <div class="contact-item"><div><strong>WhatsApp</strong><span>0551 83 77 79</span></div></div>
+          <div class="contact-item"><div><strong>Email</strong><span>contact@farouk.dz</span></div></div>
+          <div class="contact-item"><div><strong>Location</strong><span>Algeria — Remote Worldwide</span></div></div>
+          <div class="contact-item"><div><strong>Availability</strong><span>Mon-Sun: 9am-10pm</span></div></div>
         </div>
         <form class="contact-form" id="contactForm">
           <input type="text" id="contactName" placeholder="Your name" required>
           <input type="tel" id="contactPhone" placeholder="Your phone" required>
           <textarea id="contactMessage" placeholder="Tell me about your project..." rows="4" required></textarea>
-          <button type="submit">📱 Send via WhatsApp</button>
+          <button type="submit">Send via WhatsApp</button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <p>© 2024 Farouk Khalfaoui — Web Developer 🇩🇿</p>
+      <p>© 2024 Farouk Khalfaoui — Web Developer</p>
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP -->
-  <a href="https://wa.me/213551837779" class="fab-wa" aria-label="WhatsApp">
+  <a href="https://wa.me/213551837779" class="fab-wa">
     <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.2-.2.3-.7.9-.8 1-.1.2-.3.2-.5.1-.7-.3-1.4-.6-2-1.2-.5-.5-.9-1.1-1.3-1.7-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5 0-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-.9 1.6-.9 2.6.1 1.1.5 2.1 1.2 3 1.4 2 3.1 3.6 5.2 4.6 1 .4 1.7.7 2.5.9.8.2 1.5.2 2.3.1.8-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2z"/></svg>
   </a>
 
