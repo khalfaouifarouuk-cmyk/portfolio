@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.khalfaouifarouuk_cmyk.twa",
+        "sha256_cert_fingerprints": ["53:8A:54:B7:2F:12:73:03:4C:F5:A4:EE:84:53:15:B4:1C:F7:69:84:8D:76:E8:95:F2:55:37:85:B2:E9:D5:6A"]
+      }
+    }]
